@@ -36,7 +36,9 @@ if (env('APP_ENV', 'production') === 'local') {
     ini_set('display_errors', '0');
     error_reporting(E_ALL);
     ini_set('log_errors', '1');
-    ini_set('error_log', STORAGE_PATH . '/logs/php-error.log');
+    if (env('LOG_TO_STDERR', '') !== '1') {
+        ini_set('error_log', STORAGE_PATH . '/logs/php-error.log');
+    }
 }
 
 if (PHP_SAPI !== 'cli') {

@@ -8,4 +8,5 @@ RUN rm -f .htaccess \
  && mkdir -p storage/logs storage/cache \
  && php database/install.php --sqlite \
  && chown -R www-data:www-data storage
+ENV LOG_TO_STDERR=1
 EXPOSE 80
