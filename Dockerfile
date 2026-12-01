@@ -4,5 +4,8 @@ RUN docker-php-ext-install pdo_mysql && a2enmod rewrite headers \
  && sed -i 's#/var/www/html#/var/www/html/public#g' /etc/apache2/sites-available/000-default.conf
 WORKDIR /var/www/html
 COPY . .
-RUN rm -f .htaccess && mkdir -p storage/logs storage/cache && chown -R www-data:www-data storage
+RUN rm -f .htaccess \
+ && mkdir -p storage/logs storage/cache \
+ && php database/install.php --sqlite \
+ && chown -R www-data:www-data storage
 EXPOSE 80

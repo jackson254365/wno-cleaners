@@ -11,7 +11,8 @@ function db(): PDO
     if ($pdo instanceof PDO) {
         return $pdo;
     }
-    $driver = (string) env('DB_DRIVER', 'mysql');
+    $defaultDriver = (env('DB_HOST', '') === '' && is_file(ROOT_PATH . '/storage/database.sqlite')) ? 'sqlite' : 'mysql';
+    $driver = (string) env('DB_DRIVER', $defaultDriver);
     $options = [
         PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
