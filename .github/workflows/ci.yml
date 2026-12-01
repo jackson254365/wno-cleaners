@@ -1,0 +1,17 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', extensions: "pdo_sqlite, mbstring, curl, zip" }
+      - name: Lint PHP
+        run: find . -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Install test database and run tests
+        run: |
+          printf 'APP_ENV=local\nDB_DRIVER=sqlite\nMPESA_ENV=simulation\n' > .env
+          php database/install.php --sqlite
+          php -S 127.0.0.1:8000 -t public & sleep 2
+          php tests/smoke_test.php

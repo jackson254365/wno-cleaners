@@ -1,0 +1,8 @@
+# Root .htaccess - for shared hosts (e.g. InfinityFree) where the web root is htdocs/ and cannot be changed.
+# Sends every request into public/ and keeps source, database files and secrets unreachable.
+Options -Indexes
+RewriteEngine On
+RewriteRule ^(src|database|storage|tests|docs|\.github)(/|$) - [F,L]
+RewriteRule ^\.env - [F,L]
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteRule ^(.*)$ public/$1 [L]
